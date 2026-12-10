@@ -167,7 +167,7 @@ export default function PolicyDocumentView({
   }, [policy]);
 
   return (
-    <div className="mx-auto max-w-7xl px-6 pb-24 pt-32 lg:px-12 lg:pb-32 lg:pt-40">
+    <div className="mx-auto max-w-7xl px-6 pb-24 pt-16 lg:px-12 lg:pb-32 lg:pt-20">
       <header className="mb-10 border-b border-black/10 pb-8">
         <p className="mb-2.5 font-body text-[13px] font-semibold uppercase tracking-[0.08em] text-accent">
           {policy.eyebrow}

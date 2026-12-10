@@ -4,8 +4,12 @@ import Hero from "../components/Hero";
 import About from "../components/About";
 import Team from "../components/Team";
 import Services from "../components/Services";
+import Incorporation, { shouldShowIncorporation } from "../components/Incorporation";
+import Testimonials, { shouldShowTestimonials } from "../components/Testimonials";
 import Booking from "../components/Booking";
+import Contact from "../components/Contact";
 import Footer from "../components/Footer";
+import { toRoman } from "../components/ui";
 
 export default async function Home({
   params,
@@ -15,15 +19,27 @@ export default async function Home({
   const { locale } = await params;
   setRequestLocale(locale);
 
+  // Sections numérotées I., II., III.… dans l'ordre d'affichage (le hero est I).
+  let n = 1;
+  const next = () => toRoman(++n);
+
+  const showIncorporation = shouldShowIncorporation();
+  const showTestimonials = shouldShowTestimonials();
+
   return (
     <>
       <Header />
-      <main>
+      <main className="rds">
         <Hero />
-        <About />
-        <Team />
-        <Services />
-        <Booking />
+        <About numeral={next()} />
+        <Team numeral={next()} />
+        <Services numeral={next()} />
+        {showIncorporation && <Incorporation numeral={next()} />}
+        {showTestimonials && (
+          <Testimonials numeral={next()} tone={showIncorporation ? "paper" : "cream"} />
+        )}
+        <Booking numeral={next()} />
+        <Contact numeral={next()} />
       </main>
       <Footer />
     </>

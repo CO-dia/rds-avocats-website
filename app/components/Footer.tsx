@@ -1,7 +1,7 @@
-import { Linkedin, Mail } from "lucide-react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { Link } from "@/i18n/navigation";
+import { FIRM_EMAIL, FIRM_LINKEDIN } from "@/app/data/firm";
 
 export default function Footer() {
   const t = useTranslations("Footer");
@@ -14,91 +14,41 @@ export default function Footer() {
     { label: t("booking"), hash: "rendez-vous" },
   ];
 
-  const legalLinks = [
-    {
-      label: t("privacy"),
-      href: { pathname: "/politique" as const, hash: "partie-confidentialite" },
-    },
-    {
-      label: t("terms"),
-      href: { pathname: "/politique" as const, hash: "partie-conditions" },
-    },
-  ];
-
   return (
-    <footer
-      id="contact"
-      className="relative border-t border-white/5 py-16 lg:py-20"
-    >
-      <div className="mx-auto max-w-7xl px-6 lg:px-12">
-        <div className="grid gap-12 md:grid-cols-3">
-          <div>
-            <div className="flex items-center gap-3">
-              <Image
-                src="/logo.png"
-                alt="RDS Avocats"
-                width={420}
-                height={126}
-                className="h-14 w-auto sm:h-20"
-              />
-            </div>
-          </div>
+    <footer className="rds on-bx a2-foot">
+      <div className="wrap">
+        <div className="a2-foot-grid">
+          <Link href="/" className="a2-foot-brand">
+            <Image src="/logo-mark.png" alt="" width={600} height={493} />
+            <span>Avocats</span>
+            <span className="vh">RDS Avocats</span>
+          </Link>
 
-          <div>
-            <h4 className="font-body text-xs font-bold uppercase tracking-[0.3em] text-accent">
-              {t("contact")}
-            </h4>
-            <a
-              href="mailto:info@rds-avocats.com"
-              className="mt-4 flex items-center gap-3 font-body text-sm text-text transition-colors hover:text-accent"
-            >
-              <Mail size={16} strokeWidth={1.5} />
-              info@rds-avocats.com
-            </a>
-            <a
-              href="https://www.linkedin.com/company/rds-avocats/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-3 flex items-center gap-3 font-body text-sm text-text transition-colors hover:text-accent"
-            >
-              <Linkedin size={16} strokeWidth={1.5} />
-              LinkedIn
-            </a>
-          </div>
-
-          <div>
-            <h4 className="font-body text-xs font-bold uppercase tracking-[0.3em] text-accent">
-              {t("navigation")}
-            </h4>
-            <div className="mt-4 flex flex-col gap-2">
-              {footerLinks.map((link) => (
-                <Link
-                  key={link.hash}
-                  href={{ pathname: "/", hash: link.hash }}
-                  className="font-body text-sm text-text transition-colors hover:text-accent"
-                >
-                  {link.label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        </div>
-
-        <div className="mt-12 flex flex-col items-center gap-4 border-t border-white/5 pt-8 sm:flex-row sm:justify-between">
-          <p className="font-body text-xs text-text/60">
-            {t("copyright", { year: new Date().getFullYear() })}
-          </p>
-          <div className="flex flex-wrap items-center justify-center gap-x-4 gap-y-2">
-            {legalLinks.map((link) => (
-              <Link
-                key={link.label}
-                href={link.href}
-                className="font-body text-xs text-text/60 transition-colors hover:text-accent"
-              >
+          <nav className="a2-foot-col" aria-label={t("navigation")}>
+            {footerLinks.map((link) => (
+              <Link key={link.hash} href={{ pathname: "/", hash: link.hash }} className="lnk">
                 {link.label}
               </Link>
             ))}
+          </nav>
+
+          <div className="a2-foot-col">
+            <a className="lnk" href={`mailto:${FIRM_EMAIL}`}>
+              {FIRM_EMAIL}
+            </a>
+            <a className="lnk" href={FIRM_LINKEDIN} target="_blank" rel="noopener noreferrer">
+              LinkedIn
+            </a>
           </div>
+        </div>
+
+        <div className="a2-foot-bot">
+          <p>{t("copyright", { year: new Date().getFullYear() })}</p>
+          <p>
+            <Link href={{ pathname: "/politique", hash: "partie-confidentialite" }}>{t("privacy")}</Link>
+            {" | "}
+            <Link href={{ pathname: "/politique", hash: "partie-conditions" }}>{t("terms")}</Link>
+          </p>
         </div>
       </div>
     </footer>

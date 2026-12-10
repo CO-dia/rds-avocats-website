@@ -1,59 +1,67 @@
-import { Scale } from "lucide-react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { lawyers } from "@/app/data/lawyers";
+import { Arrow } from "./ui";
 
 export default function Hero() {
   const t = useTranslations("Hero");
+  const tServices = useTranslations("Services");
+  const tLawyers = useTranslations("Lawyers");
+  const domains = (tServices.raw("items") as Array<{ title: string; quote?: boolean }>).filter((s) => !s.quote);
+  const lead = lawyers[0];
 
   return (
-    <section
-      id="accueil"
-      className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-6"
-    >
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_center,var(--tw-gradient-stops))] from-accent/8 via-transparent to-transparent" />
+    <section id="accueil" className="on-bx a2-hero">
+      <div className="wrap">
+        <div className="g12 a2-hero-grid">
+          <div className="a2-hero-text">
+            <p className="eyebrow crm rise">I — {t("label")}</p>
+            <h1 className="d-xl rise" style={{ marginTop: 28 }}>
+              {t("titleLine1")}
+              <br />
+              <em>{t("titleLine2")}</em>
+            </h1>
+            <div className="a2-goldbar draw" aria-hidden="true" />
+            <p className="quote rise rise-2" style={{ color: "var(--cr)", maxWidth: 560 }}>
+              {t("quote")}
+            </p>
+            <p className="lead crm rise rise-3" style={{ marginTop: 16, maxWidth: 520 }}>
+              {t("lead")}
+            </p>
+            <a className="btn btn--cr rise rise-4" href="#rendez-vous" style={{ marginTop: 40 }}>
+              {t("ctaBooking")} <Arrow />
+            </a>
+          </div>
 
-      <div className="absolute inset-0 opacity-[0.03]">
-        <div className="h-full w-full bg-[repeating-linear-gradient(0deg,transparent,transparent_50px,rgba(106,27,46,0.3)_50px,rgba(106,27,46,0.3)_51px),repeating-linear-gradient(90deg,transparent,transparent_50px,rgba(106,27,46,0.3)_50px,rgba(106,27,46,0.3)_51px)]" />
-      </div>
-
-      <div className="relative z-10 flex flex-col items-center text-center">
-        <div className="mb-8 flex items-center gap-3">
-          <div className="h-px w-12 bg-accent/50" />
-          <Scale className="text-accent" size={28} strokeWidth={1.5} />
-          <div className="h-px w-12 bg-accent/50" />
+          {lead?.aboutPhoto && (
+            <figure className="a2-hero-fig rise rise-2">
+              <div className="a2-frame">
+                <Image
+                  src={lead.aboutPhoto}
+                  alt={tLawyers(`${lead.slug}.photoAlt`)}
+                  fill
+                  priority
+                  sizes="(max-width: 760px) 90vw, 40vw"
+                />
+              </div>
+              <figcaption className="a2-fig-cap">
+                <span>
+                  {lead.firstName} {lead.lastName}
+                </span>
+                <span className="eyebrow crm">{tLawyers(lead.titleKey)}</span>
+              </figcaption>
+            </figure>
+          )}
         </div>
 
-        <div className="max-w-2xl animate-fade-in-up">
-          <h1
-            className="font-heading text-4xl font-bold text-accent sm:text-5xl lg:text-6xl"
-            style={{ letterSpacing: "0.04em" }}
-          >
-            {t("welcomeTitle")}
-          </h1>
-          <p className="mt-6 max-w-xl font-body text-base leading-relaxed text-text/80 sm:text-lg">
-            {t("welcomeSubtitle")}
-          </p>
-        </div>
-
-        <div className="mt-8 flex items-center gap-3 animate-fade-in delay-400 opacity-0">
-          <div className="h-px w-16 bg-linear-to-r from-transparent to-accent/50" />
-          <div className="h-1.5 w-1.5 rounded-full bg-accent" />
-          <div className="h-px w-16 bg-linear-to-l from-transparent to-accent/50" />
-        </div>
-
-        <div className="mt-12 flex flex-col items-center gap-4 sm:flex-row animate-fade-in-up delay-500 opacity-0">
-          <a
-            href="#rendez-vous"
-            className="group flex items-center gap-2 rounded-none border-2 border-accent bg-accent/10 px-8 py-3.5 text-sm font-body font-bold uppercase tracking-widest text-accent transition-all duration-300 hover:bg-accent hover:text-white"
-          >
-            {t("ctaBooking")}
-          </a>
-        </div>
-      </div>
-
-      <div className="absolute bottom-8 animate-bounce">
-        <div className="h-8 w-5 rounded-full border-2 border-gold/30 p-1">
-          <div className="mx-auto h-2 w-0.5 rounded-full bg-gold/50" />
-        </div>
+        <nav className="a2-domains" aria-label={t("domains")}>
+          {domains.map((d, i) => (
+            <a key={d.title} href="#services">
+              <span className="num">{String(i + 1).padStart(2, "0")}</span>
+              <span>{d.title}</span>
+            </a>
+          ))}
+        </nav>
       </div>
     </section>
   );

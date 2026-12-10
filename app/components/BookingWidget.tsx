@@ -1,25 +1,16 @@
 "use client";
 
 import { useState, useEffect, useRef } from "react";
-import {
-  Clock,
-  Phone,
-  FileCheck,
-  Globe,
-  ChevronDown,
-  Calendar,
-  X,
-} from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { useTranslations } from "next-intl";
 import { getCalApi } from "@calcom/embed-react";
 import { Link } from "@/i18n/navigation";
 import bookingServicesData from "@/app/data/booking-services.json";
-
-const consultationIcons = [Globe, Phone, Clock, FileCheck];
+import { Arrow } from "./ui";
 
 const consultationSlugs = [
-  "hanitra-ravalimanantsoa/1ere-consultation-en-immigration",
   "hanitra-ravalimanantsoa/appel-decouverte",
+  "hanitra-ravalimanantsoa/1ere-consultation-en-immigration",
   "hanitra-ravalimanantsoa/consultation-strategique",
   "hanitra-ravalimanantsoa/consultation-approfondie",
 ];
@@ -56,7 +47,7 @@ export default function BookingWidget() {
     tags: string[];
   }>;
 
-  const [selectedConsultation, setSelectedConsultation] = useState(1);
+  const [selectedConsultation, setSelectedConsultation] = useState(0);
   const [selectedServiceIndex, setSelectedServiceIndex] = useState<
     number | null
   >(null);
@@ -203,94 +194,51 @@ export default function BookingWidget() {
 
   return (
     <>
-      <div className="mt-12 grid gap-6 sm:grid-cols-2">
-        {items.map((item, i) => {
-          const Icon = consultationIcons[i];
-          const isSelected = selectedConsultation === i;
-
-          return (
-            <button
-              key={item.title}
-              type="button"
-              onClick={() => setSelectedConsultation(i)}
-              className={`group relative flex flex-col border p-8 text-left transition-all duration-300 hover:translate-y-[-2px] cursor-pointer ${
-                isSelected
-                  ? "border-accent/40 bg-accent/5"
-                  : "border-white/5 bg-white/2 hover:border-accent/30 hover:bg-accent/5"
-              }`}
-            >
-              {isSelected && (
-                <div className="absolute -top-px left-0 right-0 h-px bg-linear-to-r from-transparent via-accent to-transparent" />
-              )}
-
-              <div className="flex items-start justify-between">
-                <Icon className="text-accent" size={28} strokeWidth={1.5} />
-                {isSelected && (
-                  <span className="flex h-5 w-5 items-center justify-center rounded-full bg-accent text-white">
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
-                      <path
-                        d="M2.5 6L5 8.5L9.5 3.5"
-                        stroke="currentColor"
-                        strokeWidth="1.5"
-                        strokeLinecap="round"
-                        strokeLinejoin="round"
-                      />
-                    </svg>
-                  </span>
-                )}
-              </div>
-
-              <h3 className="mt-6 font-heading text-lg font-bold text-accent">
-                {item.title}
-              </h3>
-
-              <div className="mt-2 flex items-center gap-2">
-                <span className="font-body text-xs uppercase tracking-wider text-text">
-                  {item.duration}
+      <div className="g12 a2-booking">
+        <fieldset className="a2-cards">
+          <legend className="vh">{t("formuleLegend")}</legend>
+          {items.map((item, i) => {
+            const isSelected = selectedConsultation === i;
+            return (
+              <button
+                key={item.title}
+                type="button"
+                aria-pressed={isSelected}
+                onClick={() => setSelectedConsultation(i)}
+                className="a2-card"
+              >
+                <span className="a2-card-top">
+                  <span className="eyebrow">{item.duration}</span>
+                  <span className="a2-dot" aria-hidden="true" />
                 </span>
-              </div>
-
-              <p className="mt-4 flex-1 font-body text-sm leading-relaxed text-text">
-                {item.desc}
-              </p>
-
-              <div className="mt-6 border-t border-white/5 pt-4">
-                <span className="font-heading text-2xl font-bold text-accent">
+                <span className="h4">{item.title}</span>
+                <span className="small">{item.desc}</span>
+                <span className="price">
                   {item.price}
+                  {item.priceNote && <small>({item.priceNote})</small>}
                 </span>
-                {item.priceNote && (
-                  <span className="ml-2 font-body text-xs text-text">
-                    {item.priceNote}
-                  </span>
-                )}
-              </div>
-            </button>
-          );
-        })}
-      </div>
+              </button>
+            );
+          })}
+        </fieldset>
 
-      <div className="mt-10 flex flex-col gap-6 sm:flex-row sm:items-end">
-        <div className="max-w-md flex-1 space-y-3">
-          <div>
-            <label className="mb-2 block font-body text-xs font-bold uppercase tracking-[0.2em] text-text">
+        <div className="a2-book">
+          <div className="field">
+            <label className="eyebrow" htmlFor="booking-service">
               {t("serviceLabel")}
             </label>
-            <div className="relative">
+            <div className="select-box">
               <select
-                value={
-                  selectedServiceIndex === null ? "" : selectedServiceIndex
-                }
+                id="booking-service"
+                value={selectedServiceIndex === null ? "" : selectedServiceIndex}
                 onChange={(e) => {
                   const val = e.target.value;
-                  setSelectedServiceIndex(
-                    val === "" ? null : parseInt(val, 10),
-                  );
+                  setSelectedServiceIndex(val === "" ? null : parseInt(val, 10));
                   setSelectedSubjectValue("");
                   if (val === "" || serviceIds[parseInt(val, 10)] !== "other") {
                     setCustomService("");
                   }
                 }}
-                className="w-full appearance-none border border-black/10 bg-white px-4 py-3 pr-10 font-body text-sm text-text transition-colors focus:border-accent/40 focus:outline-none"
               >
                 <option value="">{t("servicePlaceholder")}</option>
                 {serviceIds.map((id, i) => (
@@ -299,23 +247,20 @@ export default function BookingWidget() {
                   </option>
                 ))}
               </select>
-              <ChevronDown
-                className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text/50"
-                size={16}
-              />
+              <ChevronDown size={18} strokeWidth={1.4} />
             </div>
           </div>
 
           {selectedServiceIndex !== null && (
-            <div>
-              <label className="mb-2 block font-body text-xs font-bold uppercase tracking-[0.2em] text-text">
+            <div className="field">
+              <label className="eyebrow" htmlFor="booking-subject">
                 {t("subServiceLabel")}
               </label>
-              <div className="relative">
+              <div className="select-box">
                 <select
+                  id="booking-subject"
                   value={selectedSubjectValue}
                   onChange={(e) => setSelectedSubjectValue(e.target.value)}
-                  className="w-full appearance-none border border-black/10 bg-white px-4 py-3 pr-10 font-body text-sm text-text transition-colors focus:border-accent/40 focus:outline-none"
                 >
                   <option value="">{t("subServicePlaceholder")}</option>
                   {currentSubServiceIds.map((_, j) => (
@@ -325,10 +270,7 @@ export default function BookingWidget() {
                   ))}
                   <option value="other">{t("subjectOtherOption")}</option>
                 </select>
-                <ChevronDown
-                  className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-text/50"
-                  size={16}
-                />
+                <ChevronDown size={18} strokeWidth={1.4} />
               </div>
             </div>
           )}
@@ -336,51 +278,42 @@ export default function BookingWidget() {
           {showCustomInput && (
             <input
               type="text"
+              className="input"
+              aria-label={t("customServicePlaceholder")}
               value={customService}
               onChange={(e) => setCustomService(e.target.value)}
               placeholder={t("customServicePlaceholder")}
-              className="w-full border border-black/10 bg-white px-4 py-3 font-body text-sm text-text transition-colors placeholder:text-text/50 focus:border-accent/40 focus:outline-none"
             />
           )}
+
+          <button
+            disabled={!canBook}
+            type="button"
+            className="btn btn--bx"
+            style={{ minHeight: 56 }}
+            onClick={() => {
+              if (canBook) setCalOpen(true);
+            }}
+          >
+            {t("bookButton")} <Arrow />
+          </button>
+
+          <p className="small muted">
+            {t.rich("legalNotice", {
+              privacy: (chunks) => (
+                <Link href={{ pathname: "/politique", hash: "partie-confidentialite" }}>
+                  {chunks}
+                </Link>
+              ),
+              terms: (chunks) => (
+                <Link href={{ pathname: "/politique", hash: "partie-conditions" }}>
+                  {chunks}
+                </Link>
+              ),
+            })}
+          </p>
         </div>
-
-        <button
-          disabled={!canBook}
-          type="button"
-          onClick={async () => {
-            if (!canBook) return;
-            setCalOpen(true);
-          }}
-          className="inline-flex items-center gap-2 border border-accent bg-accent/10 px-8 py-3 font-body text-sm font-bold uppercase tracking-widest text-accent transition-all hover:bg-accent/20 disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <Calendar size={16} strokeWidth={1.5} />
-          {t("bookButton")}
-        </button>
       </div>
-
-      <p className="mt-4 max-w-xl font-body text-xs leading-relaxed text-text/50">
-        {t.rich("legalNotice", {
-          privacy: (chunks) => (
-            <Link
-              href={{
-                pathname: "/politique",
-                hash: "partie-confidentialite",
-              }}
-              className="text-accent/70 underline decoration-accent/20 underline-offset-2 transition-colors hover:text-accent hover:decoration-accent"
-            >
-              {chunks}
-            </Link>
-          ),
-          terms: (chunks) => (
-            <Link
-              href={{ pathname: "/politique", hash: "partie-conditions" }}
-              className="text-accent/70 underline decoration-accent/20 underline-offset-2 transition-colors hover:text-accent hover:decoration-accent"
-            >
-              {chunks}
-            </Link>
-          ),
-        })}
-      </p>
 
       {calOpen && (
         <div

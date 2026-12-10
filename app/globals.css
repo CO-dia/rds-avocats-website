@@ -19,8 +19,8 @@
   --color-accent-light: var(--accent-light);
   --color-gold: var(--gold);
   --color-gold-dim: var(--gold-dim);
-  --font-heading: var(--font-playfair);
-  --font-body: var(--font-lato);
+  --font-heading: var(--font-newsreader);
+  --font-body: var(--font-hanken);
 }
 
 * {
@@ -28,7 +28,7 @@
 }
 
 body {
-  background: radial-gradient(1200px 800px at 50% -20%, rgba(106, 27, 46, 0.06), transparent 60%), var(--background);
+  background: var(--background);
   color: var(--text);
   font-family: var(--font-body), sans-serif;
 }

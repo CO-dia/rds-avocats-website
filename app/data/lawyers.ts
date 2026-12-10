@@ -6,6 +6,12 @@ export interface Lawyer {
   company: string;
   photo: string;
   aboutPhoto?: string;
+  /** Photo de la section Équipe de l'accueil (sinon aboutPhoto). */
+  teamPhoto?: string;
+  /** Clés de traduction de la biographie découpée (paragraphe, citation, phrase finale). */
+  bioKey: string;
+  quoteKey: string;
+  closingKey: string;
   phones: { labelKey: string; number: string }[];
   emails: { labelKey: string; address: string }[];
   descriptionKey: string;
@@ -22,6 +28,10 @@ export const lawyers: Lawyer[] = [
     company: "RDS Avocats",
     photo: "/hanitra-fiche-contact.jpg",
     aboutPhoto: "/hanitra-accueil.jpg",
+    teamPhoto: "/hanitra-equipe.jpg",
+    bioKey: "hanitra.bio",
+    quoteKey: "hanitra.quote",
+    closingKey: "hanitra.closing",
     phones: [{ labelKey: "office", number: "+1 514 569 8793" }],
     emails: [
       { labelKey: "professional", address: "hravalimanantsoa@rds-avocats.com" },

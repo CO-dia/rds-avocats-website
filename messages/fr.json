@@ -10,7 +10,10 @@
     "services": "Services",
     "booking": "Rendez-vous",
     "contact": "Contact",
-    "switchLocale": "EN"
+    "switchLocale": "EN",
+    "bookCta": "Prendre rendez-vous",
+    "menu": "Ouvrir le menu",
+    "closeMenu": "Fermer le menu"
   },
   "Hero": {
     "title": "RDS Avocats",
@@ -18,7 +21,13 @@
     "welcomeTitle": "Bienvenue chez RDS Avocats",
     "welcomeSubtitle": "Un droit accessible, c'est un droit qui vous appartient vraiment. Parlez-nous de votre situation et prenez rendez-vous en quelques clics.",
     "ctaBooking": "Prendre rendez-vous",
-    "ctaDiscover": "Découvrir le cabinet"
+    "ctaDiscover": "Découvrir le cabinet",
+    "label": "Accueil",
+    "titleLine1": "Bienvenue chez",
+    "titleLine2": "RDS Avocats",
+    "quote": "Un droit accessible, c'est un droit qui vous appartient vraiment.",
+    "lead": "Parlez-nous de votre situation et prenez rendez-vous en quelques clics.",
+    "domains": "Domaines"
   },
   "About": {
     "label": "À propos",
@@ -27,7 +36,7 @@
     "paragraph1": "Notre cabinet offre une expertise complète en droit des affaires, corporatif et commercial, ainsi qu'en immigration. Cette approche intégrée nous permet d'offrir des solutions juridiques cohérentes, efficaces et adaptées à la réalité globale de nos clients.",
     "paragraph2Strong": "Notre pratique :",
     "paragraph2": "principalement axée sur le droit corporatif, le repreneuriat et le droit commercial — constitution et réorganisation d'entreprises, conventions entre actionnaires, achat/vente d'entreprises, négociation et rédaction contractuelle, structuration stratégique et accompagnement juridique des entrepreneurs en croissance.",
-    "paragraph3": "Notre engagement : rendre le droit simple et accessible — un droit qui vous appartient vraiment.",
+    "paragraph3": "rendre le droit simple et accessible — un droit qui vous appartient vraiment.",
     "quote": "Ce qui nous distingue n'est pas ce que nous savons.",
     "subquote": "C'est ce que vous comprenez après nous avoir parlé. Un droit accessible, c'est un droit qui vous appartient vraiment.",
     "strengths": [
@@ -47,13 +56,17 @@
         "title": "Entrepreneurs en croissance",
         "desc": "Structuration stratégique et accompagnement juridique adapté à votre réalité."
       }
-    ]
+    ],
+    "paragraph3Strong": "Notre engagement :",
+    "quoteEmphasis": "C'est ce que vous comprenez après nous avoir parlé.",
+    "quoteFoot": "Un droit accessible, c'est un droit qui vous appartient vraiment."
   },
   "Team": {
     "label": "Notre équipe",
     "headingLine1": "Les avocats",
     "headingLine2": "qui vous accompagnent.",
-    "description": "Une expertise complète en droit des affaires, corporatif, commercial et immigration — unie par l'engagement de rendre le droit simple et accessible."
+    "description": "Une expertise complète en droit des affaires, corporatif, commercial et immigration — unie par l'engagement de rendre le droit simple et accessible.",
+    "viewProfile": "Voir la fiche"
   },
   "Services": {
     "label": "Services",
@@ -119,7 +132,8 @@
         "title": "Autre",
         "tags": [
           "Situation particulière? Contactez-nous."
-        ]
+        ],
+        "quote": true
       }
     ]
   },
@@ -138,17 +152,17 @@
     "legalNotice": "En réservant, vous acceptez la <privacy>politique de confidentialité</privacy> et les <terms>conditions d'utilisation</terms>.",
     "items": [
       {
-        "title": "Appel découverte – Immigration",
-        "duration": "15 minutes",
-        "price": "78 $",
-        "desc": "On discute de votre dossier d'immigration, on cerne le besoin et on vous oriente vers la meilleure solution. Simple, rapide, efficace."
-      },
-      {
         "title": "Appel découverte – Commercial, corporatif et transactionnel",
         "duration": "15 minutes",
         "price": "Gratuit",
         "priceNote": "Première consultation",
         "desc": "On discute de votre projet, on cerne le besoin et on vous oriente vers la meilleure solution. Gratuit pour une première consultation."
+      },
+      {
+        "title": "Appel découverte – Immigration",
+        "duration": "15 minutes",
+        "price": "78 $",
+        "desc": "On discute de votre dossier d'immigration, on cerne le besoin et on vous oriente vers la meilleure solution. Simple, rapide, efficace."
       },
       {
         "title": "Consultation stratégique",
@@ -162,7 +176,59 @@
         "price": "355 $",
         "desc": "Pour structurer votre stratégie, analyser vos documents et repartir avec un plan d'action concret."
       }
-    ]
+    ],
+    "formuleLegend": "Formule"
+  },
+  "Incorporation": {
+    "label": "Incorporation",
+    "heading": "Incorporez votre entreprise, à prix fixe.",
+    "lead": "Une offre pensée pour la personne qui se lance seule : vous êtes à la fois l'unique administrateur et l'unique actionnaire de votre société. Vous remplissez vous-même le formulaire d'incorporation, et nous vérifions votre dossier.",
+    "steps": [
+      {
+        "title": "Paiement sécurisé",
+        "desc": "Vous réglez le forfait en ligne, par paiement sécurisé Stripe. Vos coordonnées, saisies au moment du paiement, nous permettent de vous transmettre la suite."
+      },
+      {
+        "title": "Votre formulaire d'incorporation",
+        "desc": "Dès la confirmation du paiement, vous recevez par courriel un lien personnel vers le formulaire d'incorporation. C'est vous qui le remplissez, avec les informations de votre future société."
+      },
+      {
+        "title": "Vérification de votre dossier",
+        "desc": "Me Hanitra Ravalimanantsoa vérifie votre formulaire, communique avec vous au besoin et procède à l'incorporation."
+      }
+    ],
+    "cardLabel": "Forfait incorporation solo",
+    "taxes": "plus taxes (TPS et TVQ)",
+    "scope": [
+      "Pour une seule personne : unique administrateur et unique actionnaire",
+      "Formulaire d'incorporation rempli par vous, en ligne",
+      "Dossier vérifié par une avocate"
+    ],
+    "cta": "Payer et commencer",
+    "note": "Après le paiement, le lien vers votre formulaire vous est envoyé par courriel, à l'adresse indiquée lors du paiement.",
+    "notSolo": "Plusieurs administrateurs ou actionnaires? <link>Prenez plutôt rendez-vous</link> : nous vous proposerons une solution adaptée.",
+    "draftNotice": "Aperçu (développement seulement) : paiement désactivé tant que ces variables d'environnement manquent : {missing}. Voir .env.example. La section reste masquée en production tant qu'elles ne sont pas renseignées."
+  },
+  "IncorporationThanks": {
+    "metaTitle": "Paiement reçu — Incorporation solo",
+    "label": "Incorporation solo",
+    "heading": "Merci, votre paiement est confirmé.",
+    "sentTo": "Le lien vers votre formulaire d'incorporation vient d'être envoyé à <strong>{email}</strong>.",
+    "sent": "Le lien vers votre formulaire d'incorporation vient de vous être envoyé par courriel, à l'adresse indiquée lors du paiement.",
+    "next": "Remplissez-le dès que possible : Me Hanitra Ravalimanantsoa vérifiera ensuite votre dossier et communiquera avec vous au besoin.",
+    "spam": "Vous ne le voyez pas d'ici quelques minutes? Vérifiez vos courriels indésirables, puis écrivez-nous à {email}.",
+    "back": "Retour à l'accueil"
+  },
+  "Testimonials": {
+    "label": "Témoignages",
+    "heading": "Ce que nos clients en disent",
+    "rating": "{rating} sur 5",
+    "emptyNotice": "Aperçu (développement seulement) : aucun témoignage publié. Ajoutez-les dans app/data/testimonials.ts ; seuls ceux de 4 étoiles et plus s'affichent, et la section reste masquée en production tant qu'il n'y en a aucun."
+  },
+  "Contact": {
+    "label": "Contact",
+    "linkedin": "LinkedIn",
+    "cta": "Prendre rendez-vous"
   },
   "Footer": {
     "tagline": "Rendre le Droit Simple.",
@@ -189,12 +255,18 @@
     "scanDescription": "Scannez ce code avec votre téléphone pour accéder à cette fiche de contact.",
     "tagline": "Rendre le Droit Simple.",
     "office": "Bureau",
-    "professional": "Professionnel"
+    "professional": "Professionnel",
+    "company": "RDS Avocats",
+    "languageLabel": "Langue"
   },
   "Lawyers": {
     "hanitra": {
       "title": "Avocate",
-      "description": "Ma pratique est principalement axée sur le droit corporatif, le repreneuriat et le droit commercial : constitution et réorganisation d'entreprises, conventions entre actionnaires, achat/vente d'entreprises, négociation et rédaction contractuelle, structuration stratégique et accompagnement juridique des entrepreneurs en croissance. Ce qui me distingue n'est pas ce que je sais — c'est ce que vous comprenez après m'avoir parlé. Un droit accessible, c'est un droit qui vous appartient vraiment."
+      "description": "Ma pratique est principalement axée sur le droit corporatif, le repreneuriat et le droit commercial : constitution et réorganisation d'entreprises, conventions entre actionnaires, achat/vente d'entreprises, négociation et rédaction contractuelle, structuration stratégique et accompagnement juridique des entrepreneurs en croissance. Ce qui me distingue n'est pas ce que je sais — c'est ce que vous comprenez après m'avoir parlé. Un droit accessible, c'est un droit qui vous appartient vraiment.",
+      "bio": "Ma pratique est principalement axée sur le droit corporatif, le repreneuriat et le droit commercial : constitution et réorganisation d'entreprises, conventions entre actionnaires, achat/vente d'entreprises, négociation et rédaction contractuelle, structuration stratégique et accompagnement juridique des entrepreneurs en croissance.",
+      "quote": "Ce qui me distingue n'est pas ce que je sais — c'est ce que vous comprenez après m'avoir parlé.",
+      "closing": "Un droit accessible, c'est un droit qui vous appartient vraiment.",
+      "photoAlt": "Portrait de Hanitra Ravalimanantsoa"
     }
   }
 }
