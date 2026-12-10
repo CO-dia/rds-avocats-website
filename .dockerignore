@@ -1,0 +1,9 @@
+node_modules
+.next
+.git
+.claude
+.vercel
+.env*
+!.env.example
+*.tsbuildinfo
+npm-debug.log*
