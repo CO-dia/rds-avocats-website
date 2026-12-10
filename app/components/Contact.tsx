@@ -10,7 +10,7 @@ export default function Contact({ numeral }: { numeral: string }) {
       <div className="wrap">
         <SectionHead numeral={numeral} label={t("label")} />
         <div className="g12" style={{ alignItems: "end", rowGap: 32 }}>
-          <div style={{ gridColumn: "1 / span 8" }}>
+          <div className="a2-contact-main">
             <a className="a2-mail" href={`mailto:${FIRM_EMAIL}`}>
               {FIRM_EMAIL}
             </a>
