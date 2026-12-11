@@ -7,12 +7,11 @@
  *      session Stripe Checkout (750 $ + TPS + TVQ) et l'y redirige.
  *   2. Stripe collecte ses coordonnées (nom, courriel, téléphone, adresse) et le paiement.
  *   3. Stripe appelle /api/stripe/webhook → deux courriels partent par SMTP :
- *        - au client : le lien vers le formulaire d'incorporation (INCORPORATION_FORM_URL) ;
+ *        - au client : la confirmation du paiement (+ reçu Stripe) ;
  *        - à Hanitra (NOTIFY_EMAIL) : « cette personne a payé » + ses coordonnées.
- *   4. Le client remplit le formulaire ; Hanitra vérifie le dossier.
- *
- * Le lien du formulaire n'est JAMAIS mis sur le site : il vit dans une variable
- * d'environnement et n'est envoyé qu'après paiement. Voir .env.example.
+ *   4. Hanitra crée le dossier du client dans l'admin du formulaire d'incorporation
+ *      (lien + identifiants propres à chaque client) et le lui envoie elle-même.
+ *   5. Le client remplit le formulaire ; Hanitra vérifie le dossier.
  */
 export const INCORPORATION_OFFER = {
   id: "incorporation-solo",
@@ -49,7 +48,6 @@ export function formatOfferPrice(locale: string): string {
 const REQUIRED_ENV = [
   "STRIPE_SECRET_KEY",
   "STRIPE_WEBHOOK_SECRET",
-  "INCORPORATION_FORM_URL",
   "SMTP_HOST",
   "SMTP_USER",
   "SMTP_PASS",
@@ -63,7 +61,7 @@ export function missingIncorporationEnv(): string[] {
 
 /**
  * Le paiement n'est ouvert que si tout est configuré : sinon un client pourrait payer
- * sans jamais recevoir son formulaire.
+ * sans que personne ne soit prévenu.
  */
 export function isIncorporationReady(): boolean {
   return missingIncorporationEnv().length === 0;

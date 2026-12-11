@@ -190,7 +190,7 @@
       },
       {
         "title": "Your incorporation form",
-        "desc": "As soon as your payment is confirmed, you receive by email a personal link to the incorporation form. You fill it in yourself, with your future corporation's information."
+        "desc": "Once your payment is confirmed, Hanitra Ravalimanantsoa emails you a personal link to the incorporation form. You fill it in yourself, with your future corporation's information."
       },
       {
         "title": "File review",
@@ -205,7 +205,7 @@
       "File reviewed by a lawyer"
     ],
     "cta": "Pay and get started",
-    "note": "After payment, the link to your form is emailed to the address you enter at checkout.",
+    "note": "After payment, Hanitra Ravalimanantsoa emails the link to your form to the address you enter at checkout.",
     "notSolo": "More than one director or shareholder? <link>Book a consultation instead</link> and we will suggest the right solution.",
     "draftNotice": "Preview (development only): payment is disabled until these environment variables are set: {missing}. See .env.example. This section stays hidden in production until they are filled in."
   },
@@ -213,10 +213,10 @@
     "metaTitle": "Payment received — Solo incorporation",
     "label": "Solo incorporation",
     "heading": "Thank you, your payment is confirmed.",
-    "sentTo": "The link to your incorporation form has just been sent to <strong>{email}</strong>.",
-    "sent": "The link to your incorporation form has just been emailed to the address you entered at checkout.",
-    "next": "Please fill it in as soon as possible: Hanitra Ravalimanantsoa will then review your file and contact you if needed.",
-    "spam": "Don't see it within a few minutes? Check your spam folder, then write to us at {email}.",
+    "sentTo": "A confirmation has just been sent to <strong>{email}</strong>. Hanitra Ravalimanantsoa will then send the personal link to your incorporation form to that address.",
+    "sent": "A confirmation has just been emailed to you. Hanitra Ravalimanantsoa will then send the personal link to your incorporation form to the same address.",
+    "next": "As soon as you receive the link, fill in the form: Hanitra Ravalimanantsoa will then review your file and contact you if needed.",
+    "spam": "Don't see the confirmation within a few minutes? Check your spam folder, then write to us at {email}.",
     "back": "Back to home"
   },
   "Testimonials": {

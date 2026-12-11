@@ -21,13 +21,13 @@ function money(cents: number, currency: string, locale: "fr" | "en"): string {
   }).format(cents / 100);
 }
 
-/** Courriel au client : confirmation du paiement + lien vers SON formulaire d'incorporation. */
-export function clientEmail(p: PaidIncorporation, formUrl: string, reviewUrl: string | null = null) {
+/**
+ * Courriel au client : confirmation du paiement. Le lien du formulaire n'y est PAS :
+ * Hanitra crée un dossier par client (lien + identifiants personnels) et l'envoie elle-même.
+ */
+export function clientEmail(p: PaidIncorporation, reviewUrl: string | null = null) {
   const name = p.name || (p.locale === "en" ? "there" : "");
   const total = money(p.total, p.currency, p.locale);
-  const safeUrl = escapeHtml(formUrl);
-  const button = (label: string) =>
-    `<p style="margin:28px 0"><a href="${safeUrl}" style="display:inline-block;background:#6a1b2e;color:#f3dfbb;text-decoration:none;padding:14px 24px;font-weight:bold;letter-spacing:.06em;text-transform:uppercase;font-size:13px">${label}</a></p>`;
 
   if (p.locale === "en") {
     const text = [
@@ -35,28 +35,25 @@ export function clientEmail(p: PaidIncorporation, formUrl: string, reviewUrl: st
       "",
       `Thank you — we have received your payment of ${total} (taxes included) for the Solo Incorporation package.`,
       "",
-      "Here is the link to your incorporation form. You fill it in yourself, with your corporation's information:",
-      formUrl,
+      "Next step: Hanitra Ravalimanantsoa will email you a personal link to your incorporation form. You fill it in yourself, with your corporation's information.",
       "",
-      "This link is personal to you: please do not share it.",
       "Reminder: this package is for a single person who is both the sole director and the sole shareholder of the corporation.",
       "",
-      "Once your form is submitted, Hanitra Ravalimanantsoa reviews your file and contacts you if anything is needed. Questions? Simply reply to this email.",
+      "Questions? Simply reply to this email.",
       ...(reviewUrl ? ["", `Once your corporation is set up, we would love your feedback: ${reviewUrl}`] : []),
       "",
       "RDS Avocats",
     ].join("\n");
     const html = emailLayout(
-      "Your incorporation form",
+      "Payment confirmed",
       `<p>Hello ${escapeHtml(name)},</p>
        <p>Thank you — we have received your payment of <strong>${total}</strong> (taxes included) for the <strong>Solo Incorporation</strong> package.</p>
-       <p>Here is the link to your incorporation form. You fill it in yourself, with your corporation's information:</p>
-       ${button("Fill in my form")}
-       <p style="font-size:13px;color:#555">This link is personal to you: please do not share it.<br>Reminder: this package is for a single person who is both the sole director and the sole shareholder of the corporation.</p>
-       <p>Once your form is submitted, Hanitra Ravalimanantsoa reviews your file and contacts you if anything is needed. Questions? Simply reply to this email.</p>
+       <p><strong>Next step:</strong> Hanitra Ravalimanantsoa will email you a personal link to your incorporation form. You fill it in yourself, with your corporation's information.</p>
+       <p style="font-size:13px;color:#555">Reminder: this package is for a single person who is both the sole director and the sole shareholder of the corporation.</p>
+       <p>Questions? Simply reply to this email.</p>
        ${reviewUrl ? `<p style="font-size:13px;color:#555">Once your corporation is set up, we would love your feedback: <a href="${escapeHtml(reviewUrl)}" style="color:#6a1b2e">leave a review</a>.</p>` : ""}`,
     );
-    return { subject: "Your incorporation form — RDS Avocats", text, html };
+    return { subject: "Payment confirmed — Solo Incorporation — RDS Avocats", text, html };
   }
 
   const hello = name ? `Bonjour ${name},` : "Bonjour,";
@@ -65,28 +62,25 @@ export function clientEmail(p: PaidIncorporation, formUrl: string, reviewUrl: st
     "",
     `Merci, nous avons bien reçu votre paiement de ${total} (taxes incluses) pour le forfait Incorporation solo.`,
     "",
-    "Voici le lien vers votre formulaire d'incorporation. C'est vous qui le remplissez, avec les informations de votre future société :",
-    formUrl,
+    "Prochaine étape : Me Hanitra Ravalimanantsoa vous enverra par courriel un lien personnel vers votre formulaire d'incorporation. C'est vous qui le remplissez, avec les informations de votre future société.",
     "",
-    "Ce lien vous est personnel : merci de ne pas le partager.",
     "Rappel : ce forfait s'adresse à une seule personne, à la fois unique administrateur et unique actionnaire de la société.",
     "",
-    "Une fois le formulaire envoyé, Me Hanitra Ravalimanantsoa vérifie votre dossier et communique avec vous au besoin. Des questions? Répondez simplement à ce courriel.",
+    "Des questions? Répondez simplement à ce courriel.",
     ...(reviewUrl ? ["", `Une fois votre société constituée, votre avis nous ferait plaisir : ${reviewUrl}`] : []),
     "",
     "RDS Avocats",
   ].join("\n");
   const html = emailLayout(
-    "Votre formulaire d'incorporation",
+    "Paiement confirmé",
     `<p>${escapeHtml(hello)}</p>
      <p>Merci, nous avons bien reçu votre paiement de <strong>${total}</strong> (taxes incluses) pour le forfait <strong>Incorporation solo</strong>.</p>
-     <p>Voici le lien vers votre formulaire d'incorporation. C'est vous qui le remplissez, avec les informations de votre future société :</p>
-     ${button("Remplir mon formulaire")}
-     <p style="font-size:13px;color:#555">Ce lien vous est personnel : merci de ne pas le partager.<br>Rappel : ce forfait s'adresse à une seule personne, à la fois unique administrateur et unique actionnaire de la société.</p>
-     <p>Une fois le formulaire envoyé, Me Hanitra Ravalimanantsoa vérifie votre dossier et communique avec vous au besoin. Des questions? Répondez simplement à ce courriel.</p>
+     <p><strong>Prochaine étape :</strong> Me Hanitra Ravalimanantsoa vous enverra par courriel un lien personnel vers votre formulaire d'incorporation. C'est vous qui le remplissez, avec les informations de votre future société.</p>
+     <p style="font-size:13px;color:#555">Rappel : ce forfait s'adresse à une seule personne, à la fois unique administrateur et unique actionnaire de la société.</p>
+     <p>Des questions? Répondez simplement à ce courriel.</p>
      ${reviewUrl ? `<p style="font-size:13px;color:#555">Une fois votre société constituée, votre avis nous ferait plaisir : <a href="${escapeHtml(reviewUrl)}" style="color:#6a1b2e">donner mon avis</a>.</p>` : ""}`,
   );
-  return { subject: "Votre formulaire d'incorporation — RDS Avocats", text, html };
+  return { subject: "Paiement confirmé — Incorporation solo — RDS Avocats", text, html };
 }
 
 /** Courriel interne à Hanitra : « cette personne a payé » + ses coordonnées. */
@@ -107,7 +101,7 @@ export function notifyEmail(p: PaidIncorporation) {
     "",
     ...rows.map(([k, v]) => `${k} : ${v}`),
     "",
-    `Le lien du formulaire d'incorporation a été envoyé automatiquement à ${p.email}.`,
+    `À faire : créer son dossier dans l'admin du formulaire d'incorporation, puis lui envoyer son lien personnel à ${p.email}.`,
     p.stripeUrl ? `Paiement dans Stripe : ${p.stripeUrl}` : "",
   ].join("\n");
   const html = emailLayout(
@@ -120,7 +114,7 @@ export function notifyEmail(p: PaidIncorporation) {
          )
          .join("")}
      </table>
-     <p style="margin-top:20px">Le lien du formulaire d'incorporation a été envoyé automatiquement à <strong>${escapeHtml(p.email)}</strong>.</p>
+     <p style="margin-top:20px"><strong>À faire :</strong> créer son dossier dans l'admin du formulaire d'incorporation, puis lui envoyer son lien personnel à <strong>${escapeHtml(p.email)}</strong>. Le client a reçu une confirmation de paiement qui annonce ce courriel.</p>
      ${p.stripeUrl ? `<p><a href="${escapeHtml(p.stripeUrl)}" style="color:#6a1b2e">Voir le paiement dans Stripe</a></p>` : ""}`,
   );
   return { subject: `Incorporation solo payée — ${p.name || p.email}`, text, html };

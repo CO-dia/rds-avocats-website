@@ -190,7 +190,7 @@
       },
       {
         "title": "Votre formulaire d'incorporation",
-        "desc": "Dès la confirmation du paiement, vous recevez par courriel un lien personnel vers le formulaire d'incorporation. C'est vous qui le remplissez, avec les informations de votre future société."
+        "desc": "Après la confirmation du paiement, Me Hanitra Ravalimanantsoa vous envoie par courriel un lien personnel vers le formulaire d'incorporation. C'est vous qui le remplissez, avec les informations de votre future société."
       },
       {
         "title": "Vérification de votre dossier",
@@ -205,7 +205,7 @@
       "Dossier vérifié par une avocate"
     ],
     "cta": "Payer et commencer",
-    "note": "Après le paiement, le lien vers votre formulaire vous est envoyé par courriel, à l'adresse indiquée lors du paiement.",
+    "note": "Après le paiement, Me Hanitra Ravalimanantsoa vous envoie le lien vers votre formulaire par courriel, à l'adresse indiquée lors du paiement.",
     "notSolo": "Plusieurs administrateurs ou actionnaires? <link>Prenez plutôt rendez-vous</link> : nous vous proposerons une solution adaptée.",
     "draftNotice": "Aperçu (développement seulement) : paiement désactivé tant que ces variables d'environnement manquent : {missing}. Voir .env.example. La section reste masquée en production tant qu'elles ne sont pas renseignées."
   },
@@ -213,10 +213,10 @@
     "metaTitle": "Paiement reçu — Incorporation solo",
     "label": "Incorporation solo",
     "heading": "Merci, votre paiement est confirmé.",
-    "sentTo": "Le lien vers votre formulaire d'incorporation vient d'être envoyé à <strong>{email}</strong>.",
-    "sent": "Le lien vers votre formulaire d'incorporation vient de vous être envoyé par courriel, à l'adresse indiquée lors du paiement.",
-    "next": "Remplissez-le dès que possible : Me Hanitra Ravalimanantsoa vérifiera ensuite votre dossier et communiquera avec vous au besoin.",
-    "spam": "Vous ne le voyez pas d'ici quelques minutes? Vérifiez vos courriels indésirables, puis écrivez-nous à {email}.",
+    "sentTo": "Une confirmation vient d'être envoyée à <strong>{email}</strong>. Me Hanitra Ravalimanantsoa vous enverra ensuite, à cette adresse, le lien personnel vers votre formulaire d'incorporation.",
+    "sent": "Une confirmation vient de vous être envoyée par courriel. Me Hanitra Ravalimanantsoa vous enverra ensuite, à la même adresse, le lien personnel vers votre formulaire d'incorporation.",
+    "next": "Dès que vous recevez le lien, remplissez le formulaire : Me Hanitra Ravalimanantsoa vérifiera ensuite votre dossier et communiquera avec vous au besoin.",
+    "spam": "Vous ne voyez pas la confirmation d'ici quelques minutes? Vérifiez vos courriels indésirables, puis écrivez-nous à {email}.",
     "back": "Retour à l'accueil"
   },
   "Testimonials": {

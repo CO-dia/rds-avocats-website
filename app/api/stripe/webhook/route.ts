@@ -50,9 +50,8 @@ export async function POST(request: Request) {
 }
 
 async function handlePaidIncorporation(stripe: Stripe, session: Stripe.Checkout.Session) {
-  const formUrl = process.env.INCORPORATION_FORM_URL;
   const notifyTo = process.env.NOTIFY_EMAIL;
-  if (!formUrl || !notifyTo) throw new Error("INCORPORATION_FORM_URL ou NOTIFY_EMAIL manquante");
+  if (!notifyTo) throw new Error("NOTIFY_EMAIL manquante");
 
   const paymentIntentId =
     typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null;
@@ -95,7 +94,7 @@ async function handlePaidIncorporation(stripe: Stripe, session: Stripe.Checkout.
 
   if (sent.rds_client_email_sent !== "true") {
     const siteUrl = (process.env.SITE_URL || "https://www.rds-avocats.com").replace(/\/$/, "");
-    const mail = clientEmail(paid, formUrl, `${siteUrl}/${paid.locale}/avis`);
+    const mail = clientEmail(paid, `${siteUrl}/${paid.locale}/avis`);
     await sendMail({ to: email, replyTo: notifyTo, ...mail });
     await markSent("rds_client_email_sent");
   }
