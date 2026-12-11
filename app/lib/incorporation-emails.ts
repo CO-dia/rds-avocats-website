@@ -22,7 +22,7 @@ function money(cents: number, currency: string, locale: "fr" | "en"): string {
 }
 
 /** Courriel au client : confirmation du paiement + lien vers SON formulaire d'incorporation. */
-export function clientEmail(p: PaidIncorporation, formUrl: string) {
+export function clientEmail(p: PaidIncorporation, formUrl: string, reviewUrl: string | null = null) {
   const name = p.name || (p.locale === "en" ? "there" : "");
   const total = money(p.total, p.currency, p.locale);
   const safeUrl = escapeHtml(formUrl);
@@ -42,6 +42,7 @@ export function clientEmail(p: PaidIncorporation, formUrl: string) {
       "Reminder: this package is for a single person who is both the sole director and the sole shareholder of the corporation.",
       "",
       "Once your form is submitted, Hanitra Ravalimanantsoa reviews your file and contacts you if anything is needed. Questions? Simply reply to this email.",
+      ...(reviewUrl ? ["", `Once your corporation is set up, we would love your feedback: ${reviewUrl}`] : []),
       "",
       "RDS Avocats",
     ].join("\n");
@@ -52,7 +53,8 @@ export function clientEmail(p: PaidIncorporation, formUrl: string) {
        <p>Here is the link to your incorporation form. You fill it in yourself, with your corporation's information:</p>
        ${button("Fill in my form")}
        <p style="font-size:13px;color:#555">This link is personal to you: please do not share it.<br>Reminder: this package is for a single person who is both the sole director and the sole shareholder of the corporation.</p>
-       <p>Once your form is submitted, Hanitra Ravalimanantsoa reviews your file and contacts you if anything is needed. Questions? Simply reply to this email.</p>`,
+       <p>Once your form is submitted, Hanitra Ravalimanantsoa reviews your file and contacts you if anything is needed. Questions? Simply reply to this email.</p>
+       ${reviewUrl ? `<p style="font-size:13px;color:#555">Once your corporation is set up, we would love your feedback: <a href="${escapeHtml(reviewUrl)}" style="color:#6a1b2e">leave a review</a>.</p>` : ""}`,
     );
     return { subject: "Your incorporation form — RDS Avocats", text, html };
   }
@@ -70,6 +72,7 @@ export function clientEmail(p: PaidIncorporation, formUrl: string) {
     "Rappel : ce forfait s'adresse à une seule personne, à la fois unique administrateur et unique actionnaire de la société.",
     "",
     "Une fois le formulaire envoyé, Me Hanitra Ravalimanantsoa vérifie votre dossier et communique avec vous au besoin. Des questions? Répondez simplement à ce courriel.",
+    ...(reviewUrl ? ["", `Une fois votre société constituée, votre avis nous ferait plaisir : ${reviewUrl}`] : []),
     "",
     "RDS Avocats",
   ].join("\n");
@@ -80,7 +83,8 @@ export function clientEmail(p: PaidIncorporation, formUrl: string) {
      <p>Voici le lien vers votre formulaire d'incorporation. C'est vous qui le remplissez, avec les informations de votre future société :</p>
      ${button("Remplir mon formulaire")}
      <p style="font-size:13px;color:#555">Ce lien vous est personnel : merci de ne pas le partager.<br>Rappel : ce forfait s'adresse à une seule personne, à la fois unique administrateur et unique actionnaire de la société.</p>
-     <p>Une fois le formulaire envoyé, Me Hanitra Ravalimanantsoa vérifie votre dossier et communique avec vous au besoin. Des questions? Répondez simplement à ce courriel.</p>`,
+     <p>Une fois le formulaire envoyé, Me Hanitra Ravalimanantsoa vérifie votre dossier et communique avec vous au besoin. Des questions? Répondez simplement à ce courriel.</p>
+     ${reviewUrl ? `<p style="font-size:13px;color:#555">Une fois votre société constituée, votre avis nous ferait plaisir : <a href="${escapeHtml(reviewUrl)}" style="color:#6a1b2e">donner mon avis</a>.</p>` : ""}`,
   );
   return { subject: "Votre formulaire d'incorporation — RDS Avocats", text, html };
 }

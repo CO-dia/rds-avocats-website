@@ -1,6 +1,7 @@
 import { useTranslations } from "next-intl";
 import { getPublishedTestimonials } from "@/app/data/testimonials";
-import { SectionHead } from "./ui";
+import { Link } from "@/i18n/navigation";
+import { Arrow, SectionHead } from "./ui";
 
 /** Masquée en production tant qu'aucun témoignage (4 étoiles et +) n'est publié. */
 export function shouldShowTestimonials(): boolean {
@@ -63,6 +64,10 @@ export default function Testimonials({
             ))}
           </div>
         )}
+
+        <Link href="/avis" className="arrow-link c-bx" style={{ marginTop: 48 }}>
+          {t("cta")} <Arrow />
+        </Link>
       </div>
     </section>
   );

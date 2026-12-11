@@ -223,7 +223,8 @@
     "label": "Témoignages",
     "heading": "Ce que nos clients en disent",
     "rating": "{rating} sur 5",
-    "emptyNotice": "Aperçu (développement seulement) : aucun témoignage publié. Ajoutez-les dans app/data/testimonials.ts ; seuls ceux de 4 étoiles et plus s'affichent, et la section reste masquée en production tant qu'il n'y en a aucun."
+    "emptyNotice": "Aperçu (développement seulement) : aucun témoignage publié. Ajoutez-les dans app/data/testimonials.ts ; seuls ceux de 4 étoiles et plus s'affichent, et la section reste masquée en production tant qu'il n'y en a aucun.",
+    "cta": "Donner mon avis"
   },
   "Contact": {
     "label": "Contact",
@@ -241,7 +242,8 @@
     "booking": "Rendez-vous",
     "privacy": "Politique de confidentialité",
     "terms": "Conditions d'utilisation",
-    "copyright": "© {year} RDS Avocats. Tous droits réservés."
+    "copyright": "© {year} RDS Avocats. Tous droits réservés.",
+    "review": "Donner mon avis"
   },
   "Lawyer": {
     "backHome": "Accueil",
@@ -268,5 +270,32 @@
       "closing": "Un droit accessible, c'est un droit qui vous appartient vraiment.",
       "photoAlt": "Portrait de Hanitra Ravalimanantsoa"
     }
+  },
+  "Review": {
+    "metaTitle": "Donner mon avis — RDS Avocats",
+    "label": "Votre avis",
+    "heading": "Comment s'est passée votre expérience?",
+    "intro": "Vous avez fait affaire avec RDS Avocats? Votre appréciation nous aide à nous améliorer et aide d'autres entrepreneurs à nous choisir en confiance.",
+    "moderation": "Chaque avis est lu par Me Hanitra Ravalimanantsoa avant d'être publié. Rien ne s'affiche automatiquement sur le site.",
+    "rating": "Votre note",
+    "stars": "{count, plural, one {# étoile sur 5} other {# étoiles sur 5}}",
+    "quote": "Votre avis",
+    "quotePlaceholder": "Racontez-nous en quelques lignes ce que vous avez apprécié.",
+    "name": "Votre nom",
+    "namePlaceholder": "Ex. : Marie T.",
+    "context": "Entreprise ou rôle (facultatif)",
+    "contextPlaceholder": "Ex. : Fondatrice, Studio Nord inc.",
+    "email": "Votre courriel (facultatif)",
+    "emailHelp": "Seulement pour vous répondre. Il n'est jamais publié.",
+    "consent": "J'accepte que mon avis, mon nom et mon entreprise soient publiés sur le site de RDS Avocats.",
+    "submit": "Envoyer mon avis",
+    "privacy": "Vos renseignements servent uniquement à traiter votre avis.",
+    "errorFields": "Vérifiez votre note, votre nom et votre avis (10 caractères au minimum), puis réessayez.",
+    "errorSend": "L'envoi n'a pas fonctionné. Réessayez dans un instant ou écrivez-nous à {email}.",
+    "unavailable": "Le formulaire sera bientôt en ligne. En attendant, vous pouvez nous envoyer votre avis par courriel à <mail>{email}</mail>.",
+    "mailSubject": "Mon avis sur RDS Avocats",
+    "thanksHeading": "Merci pour votre avis.",
+    "thanksText": "Nous l'avons bien reçu. Me Hanitra Ravalimanantsoa le lira personnellement.",
+    "back": "Retour à l'accueil"
   }
 }

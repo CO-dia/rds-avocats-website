@@ -94,7 +94,8 @@ async function handlePaidIncorporation(stripe: Stripe, session: Stripe.Checkout.
   }
 
   if (sent.rds_client_email_sent !== "true") {
-    const mail = clientEmail(paid, formUrl);
+    const siteUrl = (process.env.SITE_URL || "https://www.rds-avocats.com").replace(/\/$/, "");
+    const mail = clientEmail(paid, formUrl, `${siteUrl}/${paid.locale}/avis`);
     await sendMail({ to: email, replyTo: notifyTo, ...mail });
     await markSent("rds_client_email_sent");
   }

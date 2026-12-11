@@ -39,6 +39,9 @@ export default function Footer() {
             <a className="lnk" href={FIRM_LINKEDIN} target="_blank" rel="noopener noreferrer">
               LinkedIn
             </a>
+            <Link href="/avis" className="lnk">
+              {t("review")}
+            </Link>
           </div>
         </div>
 

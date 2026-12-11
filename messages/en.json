@@ -223,7 +223,8 @@
     "label": "Testimonials",
     "heading": "What our clients say",
     "rating": "{rating} out of 5",
-    "emptyNotice": "Preview (development only): no testimonials published yet. Add them in app/data/testimonials.ts; only 4-star-and-up reviews are shown, and the section stays hidden in production until there is at least one."
+    "emptyNotice": "Preview (development only): no testimonials published yet. Add them in app/data/testimonials.ts; only 4-star-and-up reviews are shown, and the section stays hidden in production until there is at least one.",
+    "cta": "Leave a review"
   },
   "Contact": {
     "label": "Contact",
@@ -241,7 +242,8 @@
     "booking": "Book",
     "privacy": "Privacy policy",
     "terms": "Terms of use",
-    "copyright": "© {year} RDS Avocats. All rights reserved."
+    "copyright": "© {year} RDS Avocats. All rights reserved.",
+    "review": "Leave a review"
   },
   "Lawyer": {
     "backHome": "Home",
@@ -268,5 +270,32 @@
       "closing": "Accessible law is law that truly belongs to you.",
       "photoAlt": "Portrait of Hanitra Ravalimanantsoa"
     }
+  },
+  "Review": {
+    "metaTitle": "Leave a review — RDS Avocats",
+    "label": "Your review",
+    "heading": "How was your experience?",
+    "intro": "Have you worked with RDS Avocats? Your feedback helps us improve and helps other entrepreneurs choose us with confidence.",
+    "moderation": "Every review is read by Hanitra Ravalimanantsoa before it is published. Nothing appears on the site automatically.",
+    "rating": "Your rating",
+    "stars": "{count, plural, one {# star out of 5} other {# stars out of 5}}",
+    "quote": "Your review",
+    "quotePlaceholder": "Tell us in a few lines what you appreciated.",
+    "name": "Your name",
+    "namePlaceholder": "e.g. Marie T.",
+    "context": "Company or role (optional)",
+    "contextPlaceholder": "e.g. Founder, Studio Nord Inc.",
+    "email": "Your email (optional)",
+    "emailHelp": "Only so we can reply. It is never published.",
+    "consent": "I agree that my review, my name and my company may be published on the RDS Avocats website.",
+    "submit": "Send my review",
+    "privacy": "Your information is used only to process your review.",
+    "errorFields": "Please check your rating, your name and your review (at least 10 characters), then try again.",
+    "errorSend": "Your review could not be sent. Please try again shortly or email us at {email}.",
+    "unavailable": "The form will be online soon. In the meantime, you can email your review to <mail>{email}</mail>.",
+    "mailSubject": "My review of RDS Avocats",
+    "thanksHeading": "Thank you for your review.",
+    "thanksText": "We have received it. Hanitra Ravalimanantsoa will read it personally.",
+    "back": "Back to home"
   }
 }

@@ -194,6 +194,41 @@ body {
 .inc-notsolo a { color: inherit; text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1px; }
 .inc-draft { margin-top: 24px; padding: 12px 16px; border: 1px dashed var(--bx); color: var(--bx); font-size: 13px; }
 
+/* ── Donner mon avis ─────────────────────────────────── */
+.rv-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 64px; align-items: start; }
+.rv-intro { display: flex; flex-direction: column; align-items: flex-start; gap: 24px; position: sticky; top: 112px; }
+.rv-card { background: var(--paper); border-top: 4px solid var(--crd); padding: 40px; }
+.rv-card a { color: var(--bx); text-decoration: underline; text-underline-offset: 3px; }
+.rv-form { display: flex; flex-direction: column; gap: 28px; margin: 0; }
+.rv-form .btn { align-self: flex-start; }
+.rv-textarea { height: auto; min-height: 168px; padding: 16px 18px; line-height: 1.6; resize: vertical; }
+.rv-stars { display: flex; gap: 6px; }
+.rv-star { display: inline-flex; width: 48px; height: 48px; align-items: center; justify-content: center; cursor: pointer; color: var(--bx); }
+.rv-star path { fill: transparent; stroke: currentColor; transition: fill .15s; }
+.rv-star:has(input:focus-visible) { outline: 2px solid var(--bx); outline-offset: 2px; }
+.rv-stars:has(.rv-star:nth-child(1) input:checked) .rv-star:nth-child(-n+1) path,
+.rv-stars:has(.rv-star:nth-child(2) input:checked) .rv-star:nth-child(-n+2) path,
+.rv-stars:has(.rv-star:nth-child(3) input:checked) .rv-star:nth-child(-n+3) path,
+.rv-stars:has(.rv-star:nth-child(4) input:checked) .rv-star:nth-child(-n+4) path,
+.rv-stars:has(.rv-star:nth-child(5) input:checked) .rv-star:nth-child(-n+5) path { fill: currentColor; }
+.rv-stars:has(.rv-star:nth-child(1):hover) .rv-star:nth-child(-n+1) path,
+.rv-stars:has(.rv-star:nth-child(2):hover) .rv-star:nth-child(-n+2) path,
+.rv-stars:has(.rv-star:nth-child(3):hover) .rv-star:nth-child(-n+3) path,
+.rv-stars:has(.rv-star:nth-child(4):hover) .rv-star:nth-child(-n+4) path,
+.rv-stars:has(.rv-star:nth-child(5):hover) .rv-star:nth-child(-n+5) path { fill: var(--crd); }
+.rv-consent { display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; cursor: pointer; }
+.rv-consent input { width: 20px; height: 20px; margin: 2px 0 0; flex: none; accent-color: var(--bx); }
+.rv-error { padding: 12px 16px; border-left: 4px solid var(--bx); background: rgba(106,27,46,.06); color: var(--bx); font-size: 15px; }
+.rv-trap { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+@media (max-width: 960px) {
+  .rv-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
+  .rv-intro { position: static; }
+}
+@media (max-width: 760px) {
+  .rv-card { padding: 28px 20px; }
+  .rv-form .btn { align-self: stretch; }
+}
+
 /* ── Témoignages ─────────────────────────────────────── */
 .tst-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .tst { display: flex; flex-direction: column; gap: 20px; padding: 36px 0 0; border-top: 4px solid var(--crd); }
