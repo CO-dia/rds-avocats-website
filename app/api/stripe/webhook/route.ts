@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import type Stripe from "stripe";
 import { INCORPORATION_OFFER } from "@/app/data/incorporation";
 import { clientEmail, notifyEmail, type PaidIncorporation } from "@/app/lib/incorporation-emails";
-import { sendMail } from "@/app/lib/mailer";
+import { notifyRecipients, sendMail } from "@/app/lib/mailer";
 import { getStripe } from "@/app/lib/stripe";
 
 export const runtime = "nodejs";
@@ -50,8 +50,9 @@ export async function POST(request: Request) {
 }
 
 async function handlePaidIncorporation(stripe: Stripe, session: Stripe.Checkout.Session) {
-  const notifyTo = process.env.NOTIFY_EMAIL;
-  if (!notifyTo) throw new Error("NOTIFY_EMAIL manquante");
+  // Première adresse = RDS (reçoit les réponses du client) ; les suivantes reçoivent une copie de l'avis.
+  const notifyTo = notifyRecipients();
+  if (notifyTo.length === 0) throw new Error("NOTIFY_EMAIL manquante");
 
   const paymentIntentId =
     typeof session.payment_intent === "string" ? session.payment_intent : session.payment_intent?.id ?? null;
@@ -95,13 +96,13 @@ async function handlePaidIncorporation(stripe: Stripe, session: Stripe.Checkout.
   if (sent.rds_client_email_sent !== "true") {
     const siteUrl = (process.env.SITE_URL || "https://www.rds-avocats.com").replace(/\/$/, "");
     const mail = clientEmail(paid, `${siteUrl}/${paid.locale}/avis`);
-    await sendMail({ to: email, replyTo: notifyTo, ...mail });
+    await sendMail({ to: email, replyTo: notifyTo[0], ...mail });
     await markSent("rds_client_email_sent");
   }
 
   if (sent.rds_notify_email_sent !== "true") {
     const mail = notifyEmail(paid);
-    await sendMail({ to: notifyTo, replyTo: email, ...mail });
+    await sendMail({ to: notifyTo.join(", "), replyTo: email, ...mail });
     await markSent("rds_notify_email_sent");
   }
 }

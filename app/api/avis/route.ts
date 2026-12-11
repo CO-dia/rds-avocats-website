@@ -1,12 +1,12 @@
 import { NextResponse } from "next/server";
-import { sendMail } from "@/app/lib/mailer";
+import { notifyRecipients, sendMail } from "@/app/lib/mailer";
 import { isReviewFormReady, parseReview, reviewNotifyEmail } from "@/app/lib/reviews";
 
 export const runtime = "nodejs";
 
 /**
  * Reçoit le formulaire « Donner mon avis » (POST, fonctionne sans JavaScript) et l'envoie par
- * courriel à NOTIFY_EMAIL. Rien n'est publié automatiquement : RDS choisit les avis à afficher.
+ * courriel aux adresses de NOTIFY_EMAIL. Rien n'est publié automatiquement : RDS choisit les avis à afficher.
  */
 export async function POST(request: Request) {
   const form = await request.formData().catch(() => null);
@@ -24,7 +24,7 @@ export async function POST(request: Request) {
 
   try {
     const mail = reviewNotifyEmail(review);
-    await sendMail({ to: process.env.NOTIFY_EMAIL!, replyTo: review.email || undefined, ...mail });
+    await sendMail({ to: notifyRecipients().join(", "), replyTo: review.email || undefined, ...mail });
   } catch (error) {
     console.error("[avis] envoi impossible", error);
     return back("erreur=envoi");

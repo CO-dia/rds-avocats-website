@@ -23,6 +23,18 @@ export function mailFrom(): string {
   return process.env.MAIL_FROM || `RDS Avocats <${process.env.SMTP_USER}>`;
 }
 
+/**
+ * Destinataires des avis internes (paiement reçu, nouvel avis) : NOTIFY_EMAIL, une ou plusieurs
+ * adresses séparées par des virgules. La première est celle de RDS : c'est elle qui reçoit les
+ * réponses des clients ; les suivantes ne reçoivent qu'une copie des avis.
+ */
+export function notifyRecipients(): string[] {
+  return (process.env.NOTIFY_EMAIL ?? "")
+    .split(",")
+    .map((s) => s.trim())
+    .filter(Boolean);
+}
+
 export async function sendMail(message: {
   to: string;
   subject: string;
