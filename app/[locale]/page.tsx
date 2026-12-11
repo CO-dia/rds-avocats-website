@@ -11,6 +11,10 @@ import Contact from "../components/Contact";
 import Footer from "../components/Footer";
 import { toRoman } from "../components/ui";
 
+// Rendu à chaque visite : la section Incorporation dépend des variables d'environnement
+// du serveur (clés Stripe, SMTP), pas de celles présentes au moment du build.
+export const dynamic = "force-dynamic";
+
 export default async function Home({
   params,
 }: {

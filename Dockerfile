@@ -7,14 +7,7 @@ RUN npm ci
 FROM node:22-alpine AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
-# L'accueil est généré au build : la section Incorporation n'apparaît que si ces variables existent à ce moment-là.
-ARG SITE_URL
-ARG STRIPE_SECRET_KEY
-ARG STRIPE_WEBHOOK_SECRET
-ARG SMTP_HOST
-ARG SMTP_USER
-ARG SMTP_PASS
-ARG NOTIFY_EMAIL
+# Aucune variable secrète au build : l'accueil lit les clés Stripe/SMTP à chaque visite.
 COPY --from=deps /app/node_modules ./node_modules
 COPY . .
 RUN npm run build

@@ -4,8 +4,8 @@ import { Arrow, SectionHead } from "./ui";
 
 /**
  * Offre « Incorporation solo » (750 $ + taxes).
- * Masquée en production tant que Stripe, le SMTP et le lien du formulaire ne sont pas configurés
- * (sinon un client pourrait payer sans recevoir son formulaire). Visible en développement, paiement désactivé.
+ * Masquée en production tant que Stripe et le SMTP ne sont pas configurés
+ * (sinon un client pourrait payer sans que personne ne soit prévenu). Visible en développement, paiement désactivé.
  */
 export function shouldShowIncorporation(): boolean {
   return isIncorporationReady() || process.env.NODE_ENV !== "production";
