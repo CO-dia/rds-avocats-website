@@ -146,10 +146,6 @@ body {
 /* ── À propos ────────────────────────────────────────── */
 .a2-about-text { grid-column: 7 / span 6; display: flex; flex-direction: column; gap: 22px; }
 .a2-about-text strong { font-weight: 600; color: var(--ink); }
-.a2-big-quote { margin-top: 120px; padding-top: 56px; border-top: 1px solid var(--ink); }
-.a2-big-quote p:first-child { font: 300 84px/1.04 var(--serif); letter-spacing: -.02em; }
-.a2-big-quote em { color: var(--bx); }
-.a2-big-quote p + p { margin-top: 32px; text-align: right; font: italic 400 24px/1.4 var(--serif); color: var(--muted); }
 .a2-blocs { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin-top: 96px; border-top: 1px solid var(--rule); }
 .a2-blocs li { padding: 32px 28px 8px; border-left: 1px solid var(--rule); display: flex; flex-direction: column; gap: 12px; }
 .a2-blocs li:first-child { border-left: 0; padding-left: 0; }
@@ -319,9 +315,6 @@ body {
   .a2-head { margin-bottom: 32px; }
   .a2-intro { margin-bottom: 36px; }
   .a2-about-text { margin-top: 28px; }
-  .a2-big-quote { margin-top: 56px; padding-top: 32px; }
-  .a2-big-quote p:first-child { font-size: 36px; line-height: 1.12; }
-  .a2-big-quote p + p { text-align: left; font-size: 19px; margin-top: 20px; }
   .a2-blocs { grid-template-columns: minmax(0, 1fr); margin-top: 48px; }
   .a2-blocs li, .a2-blocs li:first-child { padding: 24px 0; border-left: 0; border-bottom: 1px solid var(--rule); }
   .a2-blocs .n { font-size: 44px; margin-bottom: 4px; }

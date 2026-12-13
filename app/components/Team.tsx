@@ -44,7 +44,6 @@ export default function Team({ numeral }: { numeral: string }) {
                 </div>
                 <p>{tLawyers(lawyer.bioKey)}</p>
                 <p className="me">{tLawyers(lawyer.quoteKey)}</p>
-                <p>{tLawyers(lawyer.closingKey)}</p>
                 <dl className="a2-coords">
                   {lawyer.phones.map((p) => (
                     <div key={p.number}>

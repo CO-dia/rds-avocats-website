@@ -36,9 +36,7 @@
     "paragraph1": "Notre cabinet offre une expertise complète en droit des affaires, corporatif et commercial, ainsi qu'en immigration. Cette approche intégrée nous permet d'offrir des solutions juridiques cohérentes, efficaces et adaptées à la réalité globale de nos clients.",
     "paragraph2Strong": "Notre pratique :",
     "paragraph2": "principalement axée sur le droit corporatif, le repreneuriat et le droit commercial — constitution et réorganisation d'entreprises, conventions entre actionnaires, achat/vente d'entreprises, négociation et rédaction contractuelle, structuration stratégique et accompagnement juridique des entrepreneurs en croissance.",
-    "paragraph3": "rendre le droit simple et accessible — un droit qui vous appartient vraiment.",
-    "quote": "Ce qui nous distingue n'est pas ce que nous savons.",
-    "subquote": "C'est ce que vous comprenez après nous avoir parlé. Un droit accessible, c'est un droit qui vous appartient vraiment.",
+    "paragraph3": "rendre le droit simple et accessible.",
     "strengths": [
       {
         "title": "Expertise intégrée",
@@ -50,16 +48,14 @@
       },
       {
         "title": "Droit accessible",
-        "desc": "Ce que vous comprenez après nous avoir parlé — un droit qui vous appartient vraiment."
+        "desc": "Des explications claires, sans jargon, pour prendre vos décisions en toute confiance."
       },
       {
         "title": "Entrepreneurs en croissance",
         "desc": "Structuration stratégique et accompagnement juridique adapté à votre réalité."
       }
     ],
-    "paragraph3Strong": "Notre engagement :",
-    "quoteEmphasis": "C'est ce que vous comprenez après nous avoir parlé.",
-    "quoteFoot": "Un droit accessible, c'est un droit qui vous appartient vraiment."
+    "paragraph3Strong": "Notre engagement :"
   },
   "Team": {
     "label": "Notre équipe",
@@ -182,7 +178,7 @@
   "Incorporation": {
     "label": "Incorporation",
     "heading": "Incorporez votre entreprise, à prix fixe.",
-    "lead": "Une offre pensée pour la personne qui se lance seule : vous êtes à la fois l'unique administrateur et l'unique actionnaire de votre société. Vous remplissez vous-même le formulaire d'incorporation, et nous vérifions votre dossier.",
+    "lead": "Vous êtes seul et vous voulez vous incorporer? Nous allons vous aider : vous remplissez vous-même le formulaire d'incorporation, et nous vérifions votre dossier.",
     "steps": [
       {
         "title": "Paiement sécurisé",
@@ -198,7 +194,7 @@
       }
     ],
     "cardLabel": "Forfait incorporation solo",
-    "taxes": "plus taxes (TPS et TVQ)",
+    "taxes": "plus taxes et frais gouvernementaux (REQ ou Corporations Canada)*",
     "scope": [
       "Pour une seule personne : unique administrateur et unique actionnaire",
       "Formulaire d'incorporation rempli par vous, en ligne",
@@ -206,6 +202,7 @@
     ],
     "cta": "Payer et commencer",
     "note": "Après le paiement, Me Hanitra Ravalimanantsoa vous envoie le lien vers votre formulaire par courriel, à l'adresse indiquée lors du paiement.",
+    "feeNote": "* Des frais de service s'appliquent pour un paiement par carte de crédit.",
     "notSolo": "Plusieurs administrateurs ou actionnaires? <link>Prenez plutôt rendez-vous</link> : nous vous proposerons une solution adaptée.",
     "draftNotice": "Aperçu (développement seulement) : paiement désactivé tant que ces variables d'environnement manquent : {missing}. Voir .env.example. La section reste masquée en production tant qu'elles ne sont pas renseignées."
   },
@@ -264,10 +261,9 @@
   "Lawyers": {
     "hanitra": {
       "title": "Avocate",
-      "description": "Ma pratique est principalement axée sur le droit corporatif, le repreneuriat et le droit commercial : constitution et réorganisation d'entreprises, conventions entre actionnaires, achat/vente d'entreprises, négociation et rédaction contractuelle, structuration stratégique et accompagnement juridique des entrepreneurs en croissance. Ce qui me distingue n'est pas ce que je sais — c'est ce que vous comprenez après m'avoir parlé. Un droit accessible, c'est un droit qui vous appartient vraiment.",
+      "description": "Ma pratique est principalement axée sur le droit corporatif, le repreneuriat et le droit commercial : constitution et réorganisation d'entreprises, conventions entre actionnaires, achat/vente d'entreprises, négociation et rédaction contractuelle, structuration stratégique et accompagnement juridique des entrepreneurs en croissance. Ce qui me distingue n'est pas ce que je sais — c'est ce que vous comprenez après m'avoir parlé.",
       "bio": "Ma pratique est principalement axée sur le droit corporatif, le repreneuriat et le droit commercial : constitution et réorganisation d'entreprises, conventions entre actionnaires, achat/vente d'entreprises, négociation et rédaction contractuelle, structuration stratégique et accompagnement juridique des entrepreneurs en croissance.",
       "quote": "Ce qui me distingue n'est pas ce que je sais — c'est ce que vous comprenez après m'avoir parlé.",
-      "closing": "Un droit accessible, c'est un droit qui vous appartient vraiment.",
       "photoAlt": "Portrait de Hanitra Ravalimanantsoa"
     }
   },

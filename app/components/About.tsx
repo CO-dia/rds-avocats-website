@@ -24,13 +24,6 @@ export default function About({ numeral }: { numeral: string }) {
           </div>
         </div>
 
-        <blockquote className="a2-big-quote">
-          <p>
-            {t("quote")} <em>{t("quoteEmphasis")}</em>
-          </p>
-          <p>{t("quoteFoot")}</p>
-        </blockquote>
-
         <ul className="a2-blocs">
           {strengths.map((s, i) => (
             <li key={s.title}>

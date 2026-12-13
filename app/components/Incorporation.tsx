@@ -3,7 +3,7 @@ import { formatOfferPrice, isIncorporationReady, missingIncorporationEnv } from 
 import { Arrow, SectionHead } from "./ui";
 
 /**
- * Offre « Incorporation solo » (750 $ + taxes).
+ * Offre « Incorporation solo » (750 $ + taxes, frais gouvernementaux en sus).
  * Masquée en production tant que Stripe et le SMTP ne sont pas configurés
  * (sinon un client pourrait payer sans que personne ne soit prévenu). Visible en développement, paiement désactivé.
  */
@@ -58,6 +58,7 @@ export default function Incorporation({ numeral }: { numeral: string }) {
               </button>
             </form>
             <p className="small muted">{t("note")}</p>
+            <p className="small muted">{t("feeNote")}</p>
           </aside>
         </div>
 

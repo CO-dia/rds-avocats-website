@@ -163,7 +163,6 @@ export default function LawyerContactPage({ lawyer }: { lawyer: Lawyer }) {
             <div className="fa-about">
               <p>{tLawyers(lawyer.bioKey)}</p>
               <p className="fa-me">{tLawyers(lawyer.quoteKey)}</p>
-              <p>{tLawyers(lawyer.closingKey)}</p>
             </div>
           </section>
 

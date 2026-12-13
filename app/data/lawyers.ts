@@ -11,7 +11,6 @@ export interface Lawyer {
   /** Clés de traduction de la biographie découpée (paragraphe, citation, phrase finale). */
   bioKey: string;
   quoteKey: string;
-  closingKey: string;
   phones: { labelKey: string; number: string }[];
   emails: { labelKey: string; address: string }[];
   descriptionKey: string;
@@ -31,7 +30,6 @@ export const lawyers: Lawyer[] = [
     teamPhoto: "/hanitra-equipe.jpg",
     bioKey: "hanitra.bio",
     quoteKey: "hanitra.quote",
-    closingKey: "hanitra.closing",
     phones: [{ labelKey: "office", number: "+1 514 569 8793" }],
     emails: [
       { labelKey: "professional", address: "hravalimanantsoa@rds-avocats.com" },
