@@ -1,6 +1,6 @@
 /**
- * Témoignages clients, choisis à la main (pas de formulaire public).
- * On demande le témoignage au client, puis on le colle ici.
+ * Témoignages clients, choisis à la main parmi les avis reçus par courriel (formulaire /avis).
+ * Le courriel d'un avis publiable contient le bloc à coller ici.
  *
  * Seuls les témoignages notés 4 étoiles et plus s'affichent.
  * La section reste masquée en production tant qu'il n'y en a aucun.
@@ -24,7 +24,15 @@ export interface Testimonial {
 
 export const MIN_RATING = 4;
 
-export const testimonials: Testimonial[] = [];
+export const testimonials: Testimonial[] = [
+  // Reçu par le formulaire « Donner mon avis » le 2026-12-11, publication autorisée.
+  {
+    name: "Stéphanie Houle",
+    rating: 5,
+    quote: "Hanitra est une personne de confiance! Je vous recommande chaudement ses services",
+    lang: "fr",
+  },
+];
 
 export function getPublishedTestimonials(): Testimonial[] {
   return testimonials.filter((t) => t.rating >= MIN_RATING);
