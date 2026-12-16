@@ -230,7 +230,7 @@ body {
 .tst { display: flex; flex-direction: column; gap: 20px; padding: 36px 0 0; border-top: 4px solid var(--crd); }
 .on-cr .tst { border-top-color: var(--bx); }
 .tst-stars { display: flex; gap: 4px; color: var(--bx); }
-.tst blockquote { font: italic 400 22px/1.45 var(--serif); }
+.tst blockquote { font: italic 400 22px/1.45 var(--serif); white-space: pre-line; }
 .tst figcaption { margin-top: auto; display: flex; flex-direction: column; gap: 4px; }
 .tst figcaption strong { font-weight: 600; }
 

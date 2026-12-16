@@ -32,6 +32,14 @@ export const testimonials: Testimonial[] = [
     quote: "Hanitra est une personne de confiance! Je vous recommande chaudement ses services",
     lang: "fr",
   },
+  // Reçu par le formulaire « Donner mon avis » le 2026-12-11, publication autorisée.
+  {
+    name: "Jennifer Chouinard",
+    rating: 5,
+    quote:
+      "J'ai le bonheur de côtoyer Hanitra dans le cadre de nos activités professionnelles et je peux dire que c'est une personne en qui j'ai pleinement confiance. Elle est rigoureuse, engagée et profondément humaine. Elle a sincèrement à cœur les intérêts de ses clients et fait preuve d'un grand professionnalisme dans tout ce qu'elle entreprend.\n\nC'est une personne passionnée par son travail, sur qui on peut compter. Je la recommande sans hésitation !",
+    lang: "fr",
+  },
 ];
 
 export function getPublishedTestimonials(): Testimonial[] {
